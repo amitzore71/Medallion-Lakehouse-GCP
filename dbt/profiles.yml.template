@@ -1,0 +1,11 @@
+medallion_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: your-gcp-project
+      dataset: lakehouse_gold
+      location: US
+      threads: 4
+      keyfile: /path/to/service-account.json

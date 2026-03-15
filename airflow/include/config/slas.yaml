@@ -1,0 +1,29 @@
+tier_1:
+  description: "Critical hourly data products"
+  schedule_hint: "hourly"
+  pool: "tier1_pool"
+  priority_weight: 100
+  retries: 3
+  retry_delay_minutes: 5
+  execution_timeout_minutes: 45
+  max_scan_days: 2
+
+tier_2:
+  description: "Business important intra-day jobs"
+  schedule_hint: "every_4_hours"
+  pool: "tier2_pool"
+  priority_weight: 60
+  retries: 2
+  retry_delay_minutes: 10
+  execution_timeout_minutes: 90
+  max_scan_days: 7
+
+tier_3:
+  description: "Daily optimization and low-priority marts"
+  schedule_hint: "daily"
+  pool: "tier3_pool"
+  priority_weight: 20
+  retries: 1
+  retry_delay_minutes: 20
+  execution_timeout_minutes: 180
+  max_scan_days: 30

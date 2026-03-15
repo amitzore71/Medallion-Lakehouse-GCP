@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Incremental Gold fact table for orders."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: order_date
+        tests:
+          - not_null
+      - name: order_total
+        tests:
+          - not_null
+  - name: fct_revenue_daily
+    description: "Daily aggregate revenue metrics."
+    columns:
+      - name: revenue_grain_key
+        tests:
+          - not_null
+          - unique
+      - name: revenue_usd
+        tests:
+          - not_null
+  - name: fct_returns
+    description: "Returns fact table for return behavior analysis."
+    columns:
+      - name: return_id
+        tests:
+          - not_null
+          - unique
+      - name: reason_code
+        tests:
+          - not_null
+  - name: dim_customer
+    description: "Current-state customer dimension."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: snapshot_date
+        tests:
+          - not_null

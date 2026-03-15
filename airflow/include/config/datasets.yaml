@@ -1,0 +1,49 @@
+sources:
+  api_orders:
+    domain: "ecommerce"
+    sla_tier: "tier_1"
+    bronze_path: "gs://your-lakehouse-bucket/bronze/api_orders"
+    schema_version: "v1"
+    primary_date_column: "event_date"
+  app_events:
+    domain: "ecommerce"
+    sla_tier: "tier_2"
+    bronze_path: "gs://your-lakehouse-bucket/bronze/app_events"
+    schema_version: "v1"
+    primary_date_column: "event_date"
+  erp_exports:
+    domain: "ecommerce"
+    sla_tier: "tier_2"
+    bronze_path: "gs://your-lakehouse-bucket/bronze/erp_exports"
+    schema_version: "v3"
+    primary_date_column: "export_date"
+
+silver:
+  orders_clean:
+    depends_on: ["api_orders", "app_events", "erp_exports"]
+    sla_tier: "tier_1"
+    path: "gs://your-lakehouse-bucket/silver/orders_clean"
+    dedupe_keys: ["order_id", "event_ts"]
+    late_arrival_grace_days: 7
+
+gold:
+  fct_orders:
+    depends_on: ["orders_clean"]
+    partition_by: "order_date"
+    cluster_by: ["customer_id", "status"]
+    serving_table: "lakehouse_gold.fct_orders"
+  fct_revenue_daily:
+    depends_on: ["orders_clean"]
+    partition_by: "order_date"
+    cluster_by: ["channel", "region"]
+    serving_table: "lakehouse_gold.fct_revenue_daily"
+  fct_returns:
+    depends_on: ["orders_clean"]
+    partition_by: "return_date"
+    cluster_by: ["reason_code", "region"]
+    serving_table: "lakehouse_gold.fct_returns"
+  dim_customer:
+    depends_on: ["orders_clean"]
+    partition_by: "snapshot_date"
+    cluster_by: ["customer_tier", "country"]
+    serving_table: "lakehouse_gold.dim_customer"

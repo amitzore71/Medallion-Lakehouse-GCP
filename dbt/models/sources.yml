@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: silver
+    database: "{{ env_var('GCP_PROJECT_ID', 'your-gcp-project') }}"
+    schema: "{{ env_var('BQ_DATASET_SILVER', 'lakehouse_silver') }}"
+    tables:
+      - name: orders_clean
+        description: "Conformed Silver orders/events records."
+        columns:
+          - name: order_id
+            tests:
+              - not_null
+          - name: event_ts
+            tests:
+              - not_null

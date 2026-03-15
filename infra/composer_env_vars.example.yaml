@@ -1,0 +1,4 @@
+AIRFLOW_VAR_GCP_PROJECT_ID: your-gcp-project
+AIRFLOW_VAR_GCP_REGION: us-central1
+AIRFLOW_VAR_GCS_LAKEHOUSE_BUCKET: gs://your-lakehouse-bucket
+AIRFLOW_VAR_BQ_DATASET_TELEMETRY: lakehouse_telemetry
